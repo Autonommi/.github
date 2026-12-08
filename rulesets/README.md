@@ -41,7 +41,7 @@ required where it doesn't run would block every PR. One ruleset per repo because
 |---|---|---|---|---|
 | `exact versions` | `pins.yml` | Required | Required | n/a |
 | `allowed licences` | `licences.yml` | Required | Required | n/a |
-| `approved packages` | `approvals.yml` | Required | Required | n/a |
+| `approved packages` | `approvals.yml` | Off until go-live | Off until go-live | n/a |
 | `check` | `mobile.yml` | n/a | Required | n/a |
 | `secret scan` | `secrets.yml` | Required | Required | n/a |
 | `typecheck, lint, unit tests` | `checks.yml` | Required | n/a | n/a |
@@ -49,6 +49,9 @@ required where it doesn't run would block every PR. One ruleset per repo because
 | `image tests` | `checks.yml` | Runs, not required | n/a | n/a |
 | `approval-files` | `approval-files.yml` | n/a | n/a | Required |
 
+- `approved packages` is off until go-live: `approvals.yml` is disabled in both app repos and the check is
+  not required. Before go-live, put it back in both rulesets, remove their bypass actors and run
+  `gh workflow enable approvals.yml` in each repo.
 - Each check pins `integration_id: 15368` (GitHub Actions), so a status with the same name from another
   app or a token doesn't count.
 - `strict_required_status_checks_policy: true`: a PR must be up to date with main. After each merge, every
@@ -112,7 +115,10 @@ both repos under the org ruleset alone.
 
 ## Emergencies
 
-There are no bypass actors. In an emergency an org owner temporarily sets the org ruleset's
+Until go-live, org admins can bypass the backend and frontend `require-checks-*` rulesets during
+development: backend for PR merges only, frontend for PR merges and direct pushes. "Protect main" also has
+an org-admin bypass (PR merges and direct pushes) that is live only, not in `protect-main.json`: a `PUT`
+from the file removes it. All three come out before go-live. In an emergency an org owner temporarily sets the org ruleset's
 `enforcement` to `disabled`, then sets it back to `active`. Tell the team in Teams when the ruleset is
 disabled and again when it is back on.
 

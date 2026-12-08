@@ -2,7 +2,9 @@
   "name": "Require checks (frontend)",
   "target": "branch",
   "enforcement": "active",
-  "bypass_actors": [],
+  "bypass_actors": [
+    { "actor_id": null, "actor_type": "OrganizationAdmin", "bypass_mode": "always" }
+  ],
   "conditions": {
     "repository_name": {
       "include": ["etterly-frontend"],
@@ -23,7 +25,6 @@
         "required_status_checks": [
           { "context": "exact versions", "integration_id": 15368 },
           { "context": "allowed licences", "integration_id": 15368 },
-          { "context": "approved packages", "integration_id": 15368 },
           { "context": "check", "integration_id": 15368 },
           { "context": "secret scan", "integration_id": 15368 }
         ]
