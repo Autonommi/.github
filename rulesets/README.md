@@ -47,6 +47,9 @@ required where it doesn't run would block every PR. One ruleset per repo because
 | `typecheck, lint, unit tests` | `checks.yml` | Required | n/a | n/a |
 | `migrations and db tests` | `checks.yml` | Runs, not required | n/a | n/a |
 | `image tests` | `checks.yml` | Runs, not required | n/a | n/a |
+| `dependency audit` | `security.yml` | Required | Required | n/a |
+| `image scan (api)` | `images.yml` | Required | n/a | n/a |
+| `image scan (db)` | `images.yml` | Required | n/a | n/a |
 | `approval-files` | `approval-files.yml` | n/a | n/a | Required |
 
 - `approved packages` is off until go-live: `approvals.yml` is disabled in both app repos and the check is
@@ -63,6 +66,10 @@ required where it doesn't run would block every PR. One ruleset per repo because
 - Backend `migrations and db tests` and `image tests` run on every PR and on main but are not required:
   they need Postgres and a Docker build, and the hotfix lane merges after the quick checks only. Like the
   frontend's `check`, `typecheck, lint, unit tests` is the one that blocks.
+- `dependency audit`, `image scan (api)` and `image scan (db)` are the U3 security scans
+  (Autonommi/etterly-frontend#44). They fail on a critical vulnerability only, and they block hotfix PRs
+  too: a hotfix must not ship a known critical. The image scans build the image like `deploy.yml` does
+  (under a minute each), and the two matrix jobs report as separate checks.
 
 Rules for the workflows behind required checks:
 
