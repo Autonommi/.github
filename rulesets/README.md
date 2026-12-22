@@ -24,7 +24,7 @@ Part of Autonommi/etterly-frontend#22.
 | 4 | Dismiss stale reviews on push | `dismiss_stale_reviews_on_push: true` |
 | 5 | All conversations resolved | `required_review_thread_resolution: true` |
 | 6 | No bypass actors | `bypass_actors: []` |
-| 7 | Rebase merging only (not in GH-09) | `allowed_merge_methods: ["rebase"]` |
+| 7 | Rebase or squash merging while open rebase PRs finish (not in GH-09) | `allowed_merge_methods: ["rebase", "squash"]` |
 
 Required checks are in the `require-checks-*` rulesets below. No merge queue: it needs GitHub Enterprise
 for private repos.
