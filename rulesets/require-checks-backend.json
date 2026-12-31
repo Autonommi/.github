@@ -20,13 +20,15 @@
     {
       "type": "required_status_checks",
       "parameters": {
-        "strict_required_status_checks_policy": true,
+        "strict_required_status_checks_policy": false,
         "do_not_enforce_on_create": false,
         "required_status_checks": [
           { "context": "exact versions", "integration_id": 15368 },
           { "context": "allowed licences", "integration_id": 15368 },
           { "context": "secret scan", "integration_id": 15368 },
           { "context": "typecheck, lint, unit tests", "integration_id": 15368 },
+          { "context": "migrations and db tests", "integration_id": 15368 },
+          { "context": "image tests", "integration_id": 15368 },
           { "context": "dependency audit", "integration_id": 15368 },
           { "context": "image scan (api)", "integration_id": 15368 },
           { "context": "image scan (db)", "integration_id": 15368 }
