@@ -10,8 +10,8 @@ Part of Autonommi/etterly-frontend#22.
 | File | Org ruleset id | Targets | Purpose |
 |---|---|---|---|
 | `protect-main.json` | 26630015 | `etterly-backend`, `etterly-frontend`, `.github`, `standards`, branch `refs/heads/main` | Rule GH-09 in `standards/RULES.md` |
-| `require-checks-backend.json` | 27586458 | `etterly-backend`, branch `refs/heads/main` | Required checks, up to date with main |
-| `require-checks-frontend.json` | 27498682 | `etterly-frontend`, branch `refs/heads/main` | Required checks, up to date with main |
+| `require-checks-backend.json` | 27586458 | `etterly-backend`, branch `refs/heads/main` | Required checks |
+| `require-checks-frontend.json` | 27498682 | `etterly-frontend`, branch `refs/heads/main` | Required checks |
 | `require-checks-standards.json` | 27769025 | `standards`, branch `refs/heads/main` | Required checks, up to date with main |
 
 ## What `protect-main.json` enforces
@@ -45,8 +45,8 @@ required where it doesn't run would block every PR. One ruleset per repo because
 | `check` | `mobile.yml` | n/a | Required | n/a |
 | `secret scan` | `secrets.yml` | Required | Required | n/a |
 | `typecheck, lint, unit tests` | `checks.yml` | Required | n/a | n/a |
-| `migrations and db tests` | `checks.yml` | Runs, not required | n/a | n/a |
-| `image tests` | `checks.yml` | Runs, not required | n/a | n/a |
+| `migrations and db tests` | `checks.yml` | Required | n/a | n/a |
+| `image tests` | `checks.yml` | Required | n/a | n/a |
 | `dependency audit` | `security.yml` | Required | Required | n/a |
 | `image scan (api)` | `images.yml` | Required | n/a | n/a |
 | `image scan (db)` | `images.yml` | Required | n/a | n/a |
@@ -57,15 +57,15 @@ required where it doesn't run would block every PR. One ruleset per repo because
   `gh workflow enable approvals.yml` in each repo.
 - Each check pins `integration_id: 15368` (GitHub Actions), so a status with the same name from another
   app or a token doesn't count.
-- `strict_required_status_checks_policy: true`: a PR must be up to date with main. After each merge, every
-  open PR needs "Update branch" → **"Update with rebase"** (it matches our rebase-only merging) and a new
-  run of its checks. A rebase update keeps the PR's approval. This also applies to hotfix PRs: auto-merge
-  waits until the branch is updated.
+- `strict_required_status_checks_policy: false` in both app repos: a PR doesn't have to be up to date with
+  main, so a merge doesn't make every other open PR update its branch. Two PRs that pass alone can still
+  fail together; the checks run again on main. `standards` keeps `true`: there, use "Update branch" after
+  another PR merges.
 - `approved packages` is skipped on hotfix PRs (see the app repo READMEs). GitHub counts a skipped job as
   passing, so the hotfix lane still works; the check runs on main after the merge.
-- Backend `migrations and db tests` and `image tests` run on every PR and on main but are not required:
-  they need Postgres and a Docker build, and the hotfix lane merges after the quick checks only. Like the
-  frontend's `check`, `typecheck, lint, unit tests` is the one that blocks.
+- Backend `migrations and db tests` and `image tests` are required because Claude Approvals can't read CI
+  results, so every check that matters has to block the merge. They need Postgres and a Docker build, and
+  hotfix PRs wait for them too.
 - `dependency audit`, `image scan (api)` and `image scan (db)` are the U3 security scans
   (Autonommi/etterly-frontend#44). They fail on a critical vulnerability only, and they block hotfix PRs
   too: a hotfix must not ship a known critical. The image scans build the image like `deploy.yml` does
@@ -101,8 +101,8 @@ its id to the table:
 gh api -X POST orgs/Autonommi/rulesets --input rulesets/<file>.json --jq .id
 ```
 
-To add a repo, add it to `conditions.repository_name.include`, run the update, and set the repo to
-rebase-only merging in its settings.
+To add a repo, add it to `conditions.repository_name.include`, run the update, and turn on squash merging
+and "Automatically delete head branches" in the repo's settings. App repos also need "Allow auto-merge".
 
 Check which rules apply to a repo's `main`, and which ruleset each comes from:
 

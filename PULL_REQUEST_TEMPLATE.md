@@ -1,4 +1,4 @@
-<!-- Title: use a short, imperative summary, e.g. "Fix token refresh race condition" -->
+<!-- Title: type(scope): subject, e.g. "fix(auth): refresh the token once". It becomes the commit on main. Types: feat, fix, test, refactor, docs, chore -->
 
 ## Related issue(s)
 
@@ -30,6 +30,14 @@
 ## Testing / running instructions
 
 <!-- How to run this locally, what was tested, and how a reviewer can verify it -->
+
+## Verification
+
+<!-- Each acceptance criterion with the command that proves it, its output and pass -->
+
+## Lessons
+
+<!-- One line for each thing a person corrected, in the session or in review: "Lessons: <rule> (<source>)". Write "Lessons: none" if there were none -->
 
 ## Screenshots
 
