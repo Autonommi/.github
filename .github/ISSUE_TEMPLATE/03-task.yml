@@ -1,5 +1,5 @@
 name: Task
-description: A concrete, scoped piece of work, usually completable by one person.
+description: One repo and one pull request into main. Usually a sub-issue of an epic.
 title: "[Task]: "
 type: Task
 labels:
@@ -8,7 +8,16 @@ body:
   - type: markdown
     attributes:
       value: |
-        Use this template for a well-defined unit of work. If a field doesn't apply, write "N/A" rather than leaving it blank.
+        Use this template for a well-defined unit of work that one person finishes in one pull request. If a field doesn't apply, write "N/A" rather than leaving it blank.
+
+  - type: input
+    id: parent-epic
+    attributes:
+      label: Parent epic
+      description: The epic this task belongs to. Also set it as the parent in the sidebar (Relationships).
+      placeholder: "Autonommi/etterly-backend#15, or N/A"
+    validations:
+      required: true
 
   - type: textarea
     id: objective
@@ -38,15 +47,31 @@ body:
     id: acceptance-criteria
     attributes:
       label: Acceptance criteria
-      description: How we will know this task is done.
+      description: How we will know this task is done. Name the epic's criteria it covers, for example "#15 H2".
     validations:
       required: true
+
+  - type: checkboxes
+    id: size-check
+    attributes:
+      label: Size check
+      description: If it doesn't fit, split it into more tasks.
+      options:
+        - label: This task fits in one PR of about 400 changed lines or fewer
+          required: true
+
+  - type: input
+    id: areas
+    attributes:
+      label: Areas
+      description: Folders this task expects to change, comma separated. bot-start.sh uses them for its overlap warning.
+      placeholder: api/src/routes/, db/migrations/
 
   - type: textarea
     id: dependencies
     attributes:
       label: Dependencies
-      description: Other tasks, systems, or people this relies on.
+      description: What this task waits for. For another issue, also add it as "Blocked by" in the sidebar (Relationships). A blocked task waits until its blocker merges.
       placeholder: "N/A if none"
     validations:
       required: true
